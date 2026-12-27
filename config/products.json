@@ -1,0 +1,34 @@
+[
+  {
+    "id":"single-girder",
+    "name":"Single girder EOT crane",
+    "image":"assets/products.jpg",
+    "position":"left top",
+    "summary":"Overhead lifting for assembly lines and machine shops.",
+    "details":"A hoist travels along a single bridge beam, keeping floor space free for machines and people. Share your bay width and available headroom to discuss a suitable layout."
+  },
+  {
+    "id":"double-girder",
+    "name":"Double girder EOT crane",
+    "image":"assets/products.jpg",
+    "position":"right top",
+    "summary":"Twin bridge beams for demanding production environments.",
+    "details":"A trolley travels across two girders to move loads between workstations. Load weight, lifting frequency and runway structure guide the configuration."
+  },
+  {
+    "id":"gantry",
+    "name":"Gantry crane",
+    "image":"assets/products.jpg",
+    "position":"left bottom",
+    "summary":"Freestanding lifting for outdoor yards and indoor bays.",
+    "details":"Legs support the bridge from the ground where overhead runways are unavailable. Consider the travel path, ground conditions and clearance for vehicles."
+  },
+  {
+    "id":"jib",
+    "name":"Jib crane",
+    "image":"assets/products.jpg",
+    "position":"right bottom",
+    "summary":"Local lifting and positioning around a single workstation.",
+    "details":"A rotating arm serves a defined work area around a pillar or wall. The reach, rotation angle and mounting location determine which stations it can cover."
+  }
+]

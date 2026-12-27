@@ -1,0 +1,19 @@
+[
+  {
+    "id":"services","label":"Beyond the crane","title":"Support at every stage.",
+    "items":[
+      ["Manufacturing & supply","Plan the crane configuration around your loads, duty cycle and building layout."],
+      ["Installation & commissioning","Coordinate delivery, installation and handover with your production schedule."],
+      ["Maintenance & repair","Arrange preventive servicing, replacement parts and breakdown support."]
+    ]
+  },
+  {
+    "id":"industries","label":"Industries we serve","title":"Built around your operation.",
+    "items":[
+      ["Manufacturing","Move parts between assembly stations."],
+      ["Steel & fabrication","Handle plates, beams and finished structures."],
+      ["Warehousing","Load vehicles and transfer goods across bays."],
+      ["Engineering","Position tools and components at machines."]
+    ]
+  }
+]

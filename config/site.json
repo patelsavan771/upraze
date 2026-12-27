@@ -1,0 +1,31 @@
+{
+  "brand": "Upraze",
+  "tagline": "Cranes & lifting",
+  "email": "sales@upraze.co.in",
+  "region": "Industrial lifting solutions for India",
+  "scope": "Manufacturing   ·   Supply   ·   Service",
+  "navigation": [
+    {"label":"Products","path":"products"},
+    {"label":"Services","path":"services"},
+    {"label":"Industries","path":"industries"},
+    {"label":"About us","path":"about"}
+  ],
+  "quote": "Request a quote",
+  "hero": {
+    "image":"assets/hero.jpg",
+    "label":"Engineered for industry",
+    "title":"Powering the way industry",
+    "accent":"lifts.",
+    "text":"Industrial cranes and material handling systems designed for your facility. From the first site assessment to installation and ongoing service.",
+    "primary":"Explore our cranes",
+    "secondary":"Discuss your requirement"
+  },
+  "benefits":[
+    ["Application-led design","Crane selection for your workspace"],
+    ["End-to-end support","Supply, installation and service"],
+    ["India-wide focus","Enquiries from across the country"]
+  ],
+  "catalog":{"label":"Our product range","title":"Find the right lift.","text":"Compare crane types by how they move loads and where they fit in your facility."},
+  "about":{"label":"About Upraze","title":"Engineering starts on the shop floor.","text":"We start with the loads you move, the space available and the pace of your operation. These details guide our team through crane selection, installation planning and ongoing service.","image":"assets/hero.jpg"},
+  "contact":{"label":"Get in touch","title":"Tell us what you need to lift.","text":"Include the load, span and lifting height if you know them. Your email app will open a draft for you to review and send.","other":"Custom solution / Not sure"}
+}

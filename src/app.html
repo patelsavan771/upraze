@@ -1,0 +1,190 @@
+<div class="bar">
+  <div class="wrap row">
+    <span>🟡　{{ site.region }}</span
+    ><span>{{ site.scope }}</span>
+  </div>
+</div>
+<header class="wrap row">
+  <a href="#!/" class="logo"
+    ><i></i
+    ><span
+      >{{ site.brand }}<b>.</b><small>{{ site.tagline }}</small></span
+    ></a
+  >
+  <nav [class.open]="menu">
+    @for (link of site.navigation; track $index) {
+      <a href="#!/{{ link.path }}" (click)="menu = false">{{ link.label }}</a>
+    }
+  </nav>
+  <a class="btn" href="#!/enquiry" (click)="menu = false">{{ site.quote }}</a>
+  <button
+    class="toggle"
+    aria-label="Toggle navigation"
+    [attr.aria-expanded]="menu"
+    (click)="menu = !menu"
+  >
+    ☰
+  </button>
+</header>
+<main>
+  @if (home) {
+    <div>
+      <div class="hero" [ngStyle]="photo(site.hero)">
+        <div class="wrap">
+          <div class="label">{{ site.hero.label }}</div>
+          <h1>
+            {{ site.hero.title }} <b>{{ site.hero.accent }}</b>
+          </h1>
+          <p>{{ site.hero.text }}</p>
+          <a class="btn" href="#!/products">{{ site.hero.primary }}</a>
+          <a class="btn outline" href="#!/enquiry">{{ site.hero.secondary }}</a>
+        </div>
+      </div>
+      <div class="wrap benefits grid">
+        @for (pair of site.benefits; track $index) {
+          <div>
+            <strong>{{ pair[0] }}</strong
+            >{{ pair[1] }}
+          </div>
+        }
+      </div>
+    </div>
+  }
+  @if (!product) {
+    <section class="wrap">
+      <div class="label">{{ site.catalog.label }}</div>
+      <h2>{{ site.catalog.title }}</h2>
+      <p>{{ site.catalog.text }}</p>
+      <div class="grid">
+        @for (p of products; track $index) {
+          <a class="card" href="#!/products/{{ p.id }}">
+            <div class="photo" [ngStyle]="photo(p)"></div>
+            <h3>{{ p.name }}</h3>
+            <p>{{ p.summary }}</p>
+            <strong>View product →</strong>
+          </a>
+        }
+      </div>
+    </section>
+  }
+  @if (product) {
+    <section class="wrap split">
+      <div class="photo" [ngStyle]="photo(product)"></div>
+      <div>
+        <a href="#!/products">← All products</a>
+        <h1>{{ product.name }}</h1>
+        <p>{{ product.details }}</p>
+        <a
+          class="btn"
+          href="#!/enquiry"
+          (click)="form.interest = product.name"
+          >{{ site.quote }}</a
+        >
+      </div>
+    </section>
+  }
+  @if (home) {
+    <div>
+      @for (s of sections; track $index) {
+        <section id="{{ s.id }}" [class.dark]="$even">
+          <div class="wrap split">
+            <div>
+              <div class="label">{{ s.label }}</div>
+              <h2>{{ s.title }}</h2>
+            </div>
+            <div>
+              @for (item of s.items; track $index) {
+                <a
+                  class="item"
+                  (click)="form.interest = item[0]"
+                  href="#!/enquiry"
+                >
+                  <h3>{{ item[0] }} <b>↗</b></h3>
+                  {{ item[1] }}
+                </a>
+              }
+            </div>
+          </div>
+        </section>
+      }
+      <section class="wrap split" id="about">
+        <img
+          src="{{ site.about.image }}"
+          alt="Overhead crane in an industrial workshop"
+        />
+        <div>
+          <div class="label">{{ site.about.label }}</div>
+          <h2>{{ site.about.title }}</h2>
+          <p>{{ site.about.text }}</p>
+        </div>
+      </section>
+      <section class="dark" id="enquiry">
+        <div class="wrap split">
+          <div>
+            <div class="label">{{ site.contact.label }}</div>
+            <h2>{{ site.contact.title }}</h2>
+            <p>{{ site.contact.text }}</p>
+            <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+          </div>
+          <form ngNativeValidate (ngSubmit)="send()">
+            <label
+              >Full name *<input required name="name" [(ngModel)]="form.name"
+            /></label>
+            <label
+              >Company *<input
+                required
+                name="company"
+                [(ngModel)]="form.company"
+            /></label>
+            <label
+              >Email *<input
+                required
+                type="email"
+                name="email"
+                [(ngModel)]="form.email"
+            /></label>
+            <label
+              >Phone *<input
+                required
+                type="tel"
+                name="phone"
+                [(ngModel)]="form.phone"
+            /></label>
+            <label
+              >City / State<input name="city" [(ngModel)]="form.city"
+            /></label>
+            <label
+              >Interested in *<select
+                required
+                name="interest"
+                [(ngModel)]="form.interest"
+              >
+                <option value="">Select an option</option>
+                @for (option of options; track option) {
+                  <option [value]="option">{{ option }}</option>
+                }
+              </select></label
+            >
+            <label
+              >Requirements<textarea
+                rows="4"
+                name="message"
+                [(ngModel)]="form.message"
+              ></textarea>
+            </label>
+            <button class="btn">Open email draft ↗</button>
+          </form>
+        </div>
+      </section>
+    </div>
+  }
+</main>
+<footer class="bar">
+  <div class="wrap row">
+    <a href="#!/">© {{ year }} {{ site.brand }}</a>
+    @for (link of site.navigation; track $index) {
+      <a href="#!/{{ link.path }}">{{ link.label }}</a>
+    }
+    <a href="#!/enquiry">{{ site.quote }}</a>
+  </div>
+</footer>
